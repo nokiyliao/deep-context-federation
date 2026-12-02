@@ -6,7 +6,7 @@
   "symbols": [
     {
       "symbol_fqn": "dashboard.readiness.build_projection",
-      "path": "ui/dashboard/readiness.py",
+      "path": "web/dashboard/readiness.py",
       "surface_id": "operator_dashboard"
     },
     {

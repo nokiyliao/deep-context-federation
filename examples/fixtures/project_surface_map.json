@@ -8,13 +8,13 @@
       "surface_id": "authority_contracts",
       "display": "Authority Contracts",
       "owner": "architecture-board",
-      "path": "docs/PRODUCTION_AUTHORITY.md"
+      "path": "docs/EXAMPLE_DEPLOYMENT_POLICY.md"
     },
     {
       "surface_id": "operator_dashboard",
       "display": "Operator Dashboard",
       "owner": "ops-ui",
-      "path": "ui/dashboard/app.py"
+      "path": "web/dashboard/app.py"
     },
     {
       "surface_id": "research_outputs",

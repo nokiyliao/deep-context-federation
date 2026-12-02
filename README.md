@@ -252,7 +252,7 @@ python -m deep_context_federation.cli plan-workflow \
   --output-dir .dcf \
   --task "dashboard operator evidence authority" \
   --target dashboard_readiness_projection \
-  --target research_only_boundary \
+  --target research_artifact_write_boundary \
   --output .dcf/deep_context_federation_workflow_plan.json
 ```
 
@@ -266,7 +266,7 @@ python -m deep_context_federation.cli run-workflow \
   --output-dir .dcf \
   --task "dashboard operator evidence authority" \
   --target dashboard_readiness_projection \
-  --target research_only_boundary \
+  --target research_artifact_write_boundary \
   --output .dcf/deep_context_federation_workflow_run.json
 ```
 
@@ -507,7 +507,7 @@ python -m deep_context_federation.cli assemble-context \
   --write
 ```
 
-Run the bundled example after installation:
+Run the bundled example after installation. Its fixtures describe a fictional project.
 
 ```bash
 python -m deep_context_federation.cli check-context-inputs \
@@ -548,7 +548,7 @@ python -m deep_context_federation.cli adjudicate-evidence \
 python -m deep_context_federation.cli review-targets \
   --input .dcf/deep_context_federation_latest.json \
   --target dashboard_readiness_projection \
-  --target ui/dashboard/app.py \
+  --target web/dashboard/app.py \
   --output .dcf/deep_context_federation_target_review.json
 
 python -m deep_context_federation.cli gate-target-review \
@@ -1155,11 +1155,12 @@ Paths are resolved relative to the manifest directory first, then relative to `-
 
 `dcf query-context` returns DCF-collapsed rows by default. Public query output includes `source_identity_policy.source_ids_exposed: false`; upstream source identity remains available in the original federation artifact for audit, not as the default agent-facing query surface.
 
+Common presets include:
+
 - `surface-splits`: surface ownership and advisory split hints
 - `claim-lineage`: claim to authority/evidence/verifier lineage
 - `stale-sources`: missing, stale, or unavailable sources
 - `code-to-authority`: path and symbol entities joined into the federation
-- `r19-context`: text filter for projects that use R19 research lanes
 - `operator-projection`: dashboard/operator/governance projection context
 
 ## SQLite Read Model

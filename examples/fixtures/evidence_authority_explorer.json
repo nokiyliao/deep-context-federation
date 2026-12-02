@@ -11,7 +11,7 @@
       "status": "pass",
       "authority_level": "derivative_projection",
       "authority_sources": [
-        "docs/PRODUCTION_AUTHORITY.md"
+        "docs/EXAMPLE_DEPLOYMENT_POLICY.md"
       ],
       "supporting_artifacts": [
         "fixtures/current_truth_snapshot.json"
@@ -24,7 +24,7 @@
       ]
     },
     {
-      "claim_id": "research_only_boundary",
+      "claim_id": "research_artifact_write_boundary",
       "label": "Research artifacts cannot mutate production authority",
       "status": "pass",
       "authority_level": "policy",

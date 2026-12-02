@@ -999,7 +999,7 @@ def test_workflow_plan_sequences_bounded_agent_run(tmp_path: Path) -> None:
         root=REPO_ROOT / "examples",
         output_dir=tmp_path / "workflow",
         task="dashboard operator evidence authority",
-        targets=["dashboard_readiness_projection", "research_only_boundary", "dashboard_readiness_projection"],
+        targets=["dashboard_readiness_projection", "research_artifact_write_boundary", "dashboard_readiness_projection"],
         token_budget=900,
         query_limit=5,
         max_presets=3,
@@ -1011,7 +1011,7 @@ def test_workflow_plan_sequences_bounded_agent_run(tmp_path: Path) -> None:
     assert plan["no_apply"] is True
     assert plan["status"] == "ready_with_targets"
     assert plan["target_count"] == 2
-    assert plan["targets"] == ["dashboard_readiness_projection", "research_only_boundary"]
+    assert plan["targets"] == ["dashboard_readiness_projection", "research_artifact_write_boundary"]
     step_ids = [row["step_id"] for row in plan["steps"]]
     assert step_ids == [
         "01_agent_intake",
@@ -2361,7 +2361,7 @@ def test_agent_ready_builds_or_blocks_model_input(tmp_path: Path) -> None:
         root=manifest_root,
         output_dir=manifest_root / ".dcf",
         handoff_path=manifest_root / ".dcf/deep_context_federation_agent_handoff.json",
-        targets=["research_only_boundary"],
+        targets=["research_artifact_write_boundary"],
     )
     assert wrong_target["ok"] is False
     assert wrong_target["request_binding"]["status"] == "fail_request_binding"
@@ -2840,7 +2840,7 @@ def test_review_targets_prioritizes_target_portfolio(tmp_path: Path) -> None:
         payload,
         targets=[
             "dashboard_readiness_projection",
-            "research_only_boundary",
+            "research_artifact_write_boundary",
             "missing_target_for_review",
         ],
         token_budget=900,

@@ -994,6 +994,31 @@ def test_public_boundary_audit_gates_public_source_identity(tmp_path: Path) -> N
     assert validate_artifact_contract(payload, artifact_kind="public_boundary_audit")["ok"] is True
 
 
+def test_public_query_hides_resolved_source_paths() -> None:
+    relative_path = "fixtures/missing.json"
+    resolved_path = "/Users/example-operator/workspace/fixtures/missing.json"
+    source = {
+        "source_id": "example-source",
+        "status": "missing",
+        "path": relative_path,
+        "resolved_path": resolved_path,
+    }
+    federation = {"sources": [source]}
+
+    public_query = query_federation(federation, preset="stale-sources")
+    assert public_query["rows"] == [{"status": "missing", "path": relative_path}]
+    passing = build_public_boundary_audit([("public_query", public_query)], require_public_policy=True)
+    assert passing["status"] == "pass_public_boundary_audit"
+
+    raw_query = query_federation(federation, preset="stale-sources", include_source_identity=True)
+    assert raw_query["rows"] == [source]
+
+    leaky_query = {**public_query, "rows": [{**public_query["rows"][0], "resolved_path": resolved_path}]}
+    failing = build_public_boundary_audit([("leaky_query", leaky_query)], require_public_policy=True)
+    assert failing["status"] == "fail_public_boundary_audit"
+    assert failing["errors"][0]["source_identity_paths"] == ["$.rows[0].resolved_path"]
+
+
 def test_workflow_plan_sequences_bounded_agent_run(tmp_path: Path) -> None:
     plan = build_workflow_plan(
         root=REPO_ROOT / "examples",

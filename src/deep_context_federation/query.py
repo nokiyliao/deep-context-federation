@@ -9,7 +9,14 @@ from typing import Any
 from deep_context_federation.builder import QUERY_PRESETS
 
 QUERY_SCHEMA_VERSION = "deep_context_federation_query_v1"
-SOURCE_IDENTITY_KEYS = {"source_id", "source_ids", "sources", "input_sources", "related_sources"}
+SOURCE_IDENTITY_KEYS = {
+    "source_id",
+    "source_ids",
+    "sources",
+    "input_sources",
+    "related_sources",
+    "resolved_path",
+}
 
 
 def as_text(value: Any) -> str:
@@ -28,7 +35,7 @@ def rows(payload: Mapping[str, Any], key: str) -> list[dict[str, Any]]:
 
 
 def strip_source_identity(value: Any) -> Any:
-    """Return a public DCF row with upstream source identity removed."""
+    """Return a public DCF row without upstream source IDs or resolved source paths."""
 
     if isinstance(value, Mapping):
         result: dict[str, Any] = {}

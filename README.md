@@ -1153,7 +1153,7 @@ Paths are resolved relative to the manifest directory first, then relative to `-
 
 ## Query Presets
 
-`dcf query-context` returns DCF-collapsed rows by default. Public query output includes `source_identity_policy.source_ids_exposed: false`; upstream source identity remains available in the original federation artifact for audit, not as the default agent-facing query surface.
+`dcf query-context` omits upstream source IDs and resolved host paths from its default rows. Relative source paths remain available for navigation. The original federation artifact retains raw provenance for audit.
 
 Common presets include:
 
@@ -1165,7 +1165,7 @@ Common presets include:
 
 ## SQLite Read Model
 
-The generated SQLite file is intended for agent and automation use. The stored tables keep raw provenance for reproducible audit, while `dcf query-read-model` returns DCF-collapsed rows by default. It contains:
+The generated SQLite file is intended for agent and automation use. Its tables retain raw provenance for reproducible audit. `dcf query-read-model` omits upstream source IDs and resolved host paths from its default rows. The SQLite file contains:
 
 - `sources`
 - `entities`
